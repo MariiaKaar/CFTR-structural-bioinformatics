@@ -1,0 +1,12 @@
+variant_id,gene,hgvs_c,hgvs_p,ref,pos,alt,consequence,include,exclusion_reason,source,accession,access_date,classification
+G85E,CFTR,c.254G>A,p.Gly85Glu,G,85,E,missense,yes,,ClinVar,VCV000007143,2026-10-25,Pathogenic (check review status on the VCV page)
+R117H,CFTR,c.350G>A,p.Arg117His,R,117,H,missense,yes,,ClinVar,VCV000007109,2026-10-25,"Pathogenic for CF; mild / variable consequence, depends on the intron 8 poly-T tract"
+R347P,CFTR,c.1040G>C,p.Arg347Pro,R,347,P,missense,yes,,ClinVar,VCV000007110,2026-10-25,Pathogenic
+G551D,CFTR,c.1652G>A,p.Gly551Asp,G,551,D,missense,yes,,ClinVar,VCV000007142,2026-10-25,Pathogenic (check review status on the VCV page)
+D1152H,CFTR,c.3454G>C,p.Asp1152His,D,1152,H,missense,yes,,ClinVar,VCV000035867,2026-10-25,Pathogenic with varying clinical consequences
+N1303K,CFTR,c.3909C>G,p.Asn1303Lys,N,1303,K,missense,yes,,ClinVar,VCV000007136,2026-10-25,Pathogenic (expert panel CFTR2 submission)
+F508del,CFTR,c.1521_1523del,p.Phe508del,F,508,,in-frame deletion,no,"In-frame deletion, not a substitution: removes the residue it is placed on; handled separately so that the commonest allele does not dominate a map of substitutions",,,,
+G542X,CFTR,c.1624G>T,p.Gly542Ter,G,542,X,nonsense,no,"Truncating (nonsense): mechanism is NMD / loss of the whole chain, so a position on the protein is not the right coordinate (Lecture 3)",,,,
+R553X,CFTR,c.1657C>T,p.Arg553Ter,R,553,X,nonsense,no,"Truncating (nonsense), as above",,,,
+W1282X,CFTR,c.3846G>A,p.Trp1282Ter,W,1282,X,nonsense,no,"Truncating (nonsense), as above",,,,
+3849+10kbC>T,CFTR,c.3718-2477C>T,,,0,,deep intronic (splicing),no,"No residue position: the variant acts on RNA splicing, not on a protein residue",,,,

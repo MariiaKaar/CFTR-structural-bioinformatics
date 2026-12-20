@@ -1,0 +1,12 @@
+variant_id,pos,block,genotype_context,trait,hpo_id,status,source
+G551D,551,SD8,G551D / F508del compound heterozygotes (n = 79),Exocrine pancreatic insufficiency,HP:0001738,present,Hamosh A et al. Am J Hum Genet 1992;51:245-250
+G551D,551,SD8,G551D / F508del compound heterozygotes (n = 79),Meconium ileus,HP:0004401,reduced,Hamosh A et al. Am J Hum Genet 1992;51:245-250
+G551D,551,SD8,G551D / F508del compound heterozygotes (n = 79),Absent vas deferens,HP:0012873,not_reported,Hamosh A et al. Am J Hum Genet 1992;51:245-250
+G85E,85,SD2,G85E with a second PI-causing CFTR variant,Exocrine pancreatic insufficiency,HP:0001738,present,"Oklahoma State Dept of Health, Physicians Guide to CFTR Test Results (2019); CFTR2 via Vertex protocol NCT02951195, Appendix A"
+R347P,347,SD6,R347P with a second PI-causing CFTR variant,Exocrine pancreatic insufficiency,HP:0001738,present,"Oklahoma State Dept of Health, Physicians Guide to CFTR Test Results (2019); CFTR2 via Vertex protocol NCT02951195, Appendix A"
+N1303K,1303,SD16,N1303K with a second PI-causing CFTR variant,Exocrine pancreatic insufficiency,HP:0001738,present,"Oklahoma State Dept of Health, Physicians Guide to CFTR Test Results (2019); CFTR2 via Vertex protocol NCT02951195, Appendix A"
+R117H,117,SD2,R117H in trans with a CF-causing variant,Absent vas deferens,HP:0012873,present,"ClinVar condition list for c.350G>A (as listed by MGeND, accessed 2026-10-25)"
+R117H,117,SD2,R117H in trans with a CF-causing variant,Elevated sweat chloride,HP:0012236,variable,"Oklahoma State Dept of Health, Physicians Guide to CFTR Test Results (2019)"
+D1152H,1152,SD14,D1152H / D1152H (n = 15),Exocrine pancreatic insufficiency,HP:0001738,absent,"J Pers Med 2020;10(2):40 (PMC7354675), Table 1, data from CFTR2"
+D1152H,1152,SD14,D1152H / D1152H (n = 15),Elevated sweat chloride,HP:0012236,absent,"J Pers Med 2020;10(2):40 (PMC7354675), Table 1, data from CFTR2"
+D1152H,1152,SD14,D1152H / F508del (n = 358),Exocrine pancreatic insufficiency,HP:0001738,reduced,"J Pers Med 2020;10(2):40 (PMC7354675), Table 1, data from CFTR2"

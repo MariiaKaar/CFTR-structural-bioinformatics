@@ -1,0 +1,7 @@
+variant_id,hgvs_p,pos,pLDDT,block,block_kind,block_range,coupled_to,annotation,source,accession,access_date
+G85E,p.Gly85Glu,85,94.4,SD2,packed,85-148,SD1 (75%); SD2 (81%); SD4 (88%); SD6 (83%); SD12 (76%); SD14 (50%),AFDB Domain1,ClinVar,VCV000007143,2026-10-25
+R117H,p.Arg117His,117,79.9,SD2,packed,85-148,SD2 (59%); SD13 (53%),AFDB Domain1,ClinVar,VCV000007109,2026-10-25
+R347P,p.Arg347Pro,347,92.4,SD6,packed,310-374,SD2 (84%); SD4 (100%); SD5 (53%); SD6 (95%); SD10 (79%); SD11 (72%); SD12 (54%); SD14 (75%),AFDB Domain1,ClinVar,VCV000007110,2026-10-25
+G551D,p.Gly551Asp,551,81.8,SD8,packed,487-604,SD8 (97%),AFDB Domain2,ClinVar,VCV000007142,2026-10-25
+D1152H,p.Asp1152His,1152,86.4,SD14,packed,1141-1172,SD2 (62%); SD4 (71%); SD5 (92%); SD6 (75%); SD10 (83%); SD11 (84%); SD12 (73%); SD14 (91%),AFDB Domain1,ClinVar,VCV000035867,2026-10-25
+N1303K,p.Asn1303Lys,1303,92.5,SD16,packed,1287-1370,SD5 (80%); SD16 (99%),AFDB Domain3,ClinVar,VCV000007136,2026-10-25

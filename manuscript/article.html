@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISBR Research Article — Kravchenko</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.38; color: #111; margin: 0 auto; max-width: 176mm; }
+h1 { font-size: 18pt; line-height: 1.2; margin: 0 0 6pt 0; font-weight: bold; }
+h2 { font-size: 13pt; margin: 16pt 0 5pt 0; font-weight: bold; }
+h3 { font-size: 11.2pt; margin: 11pt 0 4pt 0; font-weight: bold; font-style: italic; }
+p { margin: 0 0 6pt 0; text-align: justify; }
+sup { font-size: 7.3pt; line-height: 0; }
+.titlepage { page-break-after: always; }
+.meta { font-size: 10.5pt; line-height: 1.55; margin: 14pt 0 12pt 0; }
+.meta div { margin-bottom: 2pt; }
+.running { font-size: 9.5pt; color: #333; }
+.abstract { font-size: 10.2pt; margin-top: 10pt; }
+.abstract p { margin-bottom: 4pt; }
+.keywords { font-size: 10pt; margin-top: 8pt; }
+figure { margin: 11pt 0 10pt 0; page-break-inside: avoid; break-inside: avoid; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8.9pt; line-height: 1.32; margin-top: 4pt; text-align: justify; }
+table { border-collapse: collapse; width: 100%; font-size: 8.6pt; line-height: 1.25; margin: 4pt 0 6pt 0; page-break-inside: avoid; }
+th, td { border: 0.5pt solid #555; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+th { background: #eef1f5; font-weight: bold; }
+.tablewrap { margin: 10pt 0 10pt 0; page-break-inside: avoid; }
+.tablewrap .tcap { font-size: 8.9pt; line-height: 1.32; margin-bottom: 3pt; text-align: justify; }
+.tablewrap .tnote { font-size: 8.1pt; line-height: 1.28; margin-top: 2pt; text-align: justify; }
+.refs { font-size: 8.6pt; line-height: 1.3; }
+.refs ol { margin: 0; padding-left: 18pt; }
+.refs li { margin-bottom: 3pt; text-align: left; }
+.decl p { font-size: 9.6pt; margin-bottom: 5pt; }
+.kw { font-weight: bold; }
+.pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="titlepage">
+  <h1>Confidence maps of the predicted cystic fibrosis transmembrane conductance regulator structure constrain germline variant interpretation</h1>
+  <div class="meta">
+    <div><span class="kw">Running title:</span> <span class="running">Confidence maps of predicted CFTR</span></div>
+    <div><span class="kw">Author:</span> Mariia Kravchenko</div>
+    <div><span class="kw">Affiliation:</span> ITMO University, Saint Petersburg, Russia</div>
+    <div><span class="kw">Category:</span> Research Article</div>
+    <div><span class="kw">Date:</span> 20 December 2026</div>
+  </div>
+
+  <h2 style="margin-top:14pt;">Abstract</h2>
+  <div class="abstract">
+    <p><b>Purpose:</b> Predicted structures are now available for the entire human proteome, but their confidence is uneven and their value for interpreting germline variants is unresolved. We asked how far confidence maps of the predicted cystic fibrosis transmembrane conductance regulator (CFTR) model can support variant interpretation along the protein–variant–phenotype chain.</p>
+    <p><b>Methods:</b> We analysed the canonical CFTR transcript for nonsense-mediated decay (NMD), the AlphaFold Database model of CFTR (AF-P13569-F1, version 6) for per-residue predicted local distance difference test (pLDDT) confidence and predicted aligned error (PAE), an AlphaMissense score, a predicted CFTR–NHERF1 complex, and a PAE-derived packed-block map of six ClinVar missense variants with phenotype annotations.</p>
+    <p><b>Results:</b> The NMD boundary lies at c.4192; 94.4% of the coding sequence is NMD-competent, so most truncating variants yield null alleles, whereas the last 251 nucleotides escape and alter the strength of loss-of-function evidence. The global mean pLDDT (75.6) conceals well-modelled domains (means 82.0–87.6) and disordered regions (mean 46.1). Gly551 has pLDDT 81.8, but PAE between the two nucleotide-binding domains is 13.0 Å (41% of the ceiling), so their placement is only coarsely known. The PAE map resolves 17 packed blocks and five hinges; one annotated domain spans 11 blocks, and pancreatic insufficiency occurs across four blocks.</p>
+    <p><b>Conclusion:</b> Confidence maps constrain local and transcript-level interpretation, but inter-domain geometry, dynamics, ligand-bound states and phenotype mapping remain outside their reach.</p>
+  </div>
+  <div class="keywords"><span class="kw">Keywords:</span> CFTR; cystic fibrosis; AlphaFold; predicted aligned error; variant interpretation; genotype–phenotype correlation</div>
+</div>
+
+<h2>1. Introduction</h2>
+<p>Cystic fibrosis is an autosomal recessive disorder caused by loss of function of the cystic fibrosis transmembrane conductance regulator (CFTR), an ATP-binding cassette-family anion channel of secretory epithelia.<sup>1,2</sup> More than 2,000 <i>CFTR</i> variants are known, but their disease liability is highly uneven: a few common alleles cause most disease, whereas many rare variants remain of uncertain significance.<sup>3,4</sup> Structure-informed interpretation links a variant to a molecular defect and a phenotype only if the model and its uncertainty are taken seriously.</p>
+<p>CFTR has 1,480 residues, two membrane-spanning domains (MSDs), two nucleotide-binding domains (NBDs), a regulatory (R) region and a C-terminal tail ending in the PDZ-binding motif DTRL (1477–1480).<sup>5,6</sup> Cryo-electron microscopy has defined unphosphorylated and ATP-bound phosphorylated states and begun to show how variants and modulators act;<sup>5,7,8,9</sup> the common class II variant F508del is retained in the endoplasmic reticulum and removed by quality control,<sup>10,11</sup> whereas G551D is a class III gating variant whose defect is treatable with ivacaftor.<sup>12,13</sup> Single-molecule FRET further showed that NBD dimerization is necessary but not sufficient for pore opening and that G551D reaches only an intermediate NBD arrangement.<sup>14</sup> CFTR is therefore a demanding test case for predicted models.</p>
+<p>AlphaFold gives a full-length CFTR model (AF-P13569-F1) with per-residue predicted local distance difference test (pLDDT) scores and a predicted aligned error (PAE) matrix;<sup>15,16</sup> AlphaMissense adds variant scores, and AlphaFold 3 predicts complexes.<sup>17,18</sup> Yet a predicted model is not an experimental structure: it is static, may lack ligands, lipids and modifications, and its confidence is heterogeneous; PAE also cannot distinguish prediction error from flexibility. How these limits affect variant interpretation is largely unexplored for CFTR, although a protein–variant–phenotype (PVP) map exists for NBAS.<sup>19</sup></p>
+<p>We asked what confidence maps of the predicted CFTR structure, transcript information and a predicted complex can reliably say about germline <i>CFTR</i> variants and phenotypes. We combined an NMD/PVS1 analysis, a residue- and domain-resolved pLDDT/PAE/AlphaMissense analysis of G551D, a predicted CFTR–NHERF1 complex, and a PAE-derived packed-block map of six ClinVar missense variants.</p>
+
+<h2>2. Materials and Methods</h2>
+<h3>2.1. Study design and reuse of coursework analyses</h3>
+<p>This paper is a secondary analysis of the author’s CFTR work in Homeworks 3–6. All values were re-read from the original scripts and output files and integrated; the same protein accession (UniProt P13569) was used throughout. Reuse of the author’s own coursework material is acknowledged as required.</p>
+
+<h3>2.2. Transcript architecture, NMD boundary and PVS1</h3>
+<p>The canonical transcript ENST00000003084.11 (CFTR-201, Ensembl GRCh38; RefSeq NM_000492.4) was retrieved from Ensembl REST on 7 October 2026.<sup>20</sup> Exon count, coding sequence (CDS), untranslated regions, the last junction and the 50-nt NMD boundary were computed with hw3_variant.py; c.1624G&gt;T (p.Gly542Ter) and the removed protein fraction were obtained from the codon position. NMD competence and PVS1 strength followed the 50-nt rule and the PVS1 decision tree of Abou Tayoun et al. within the American College of Medical Genetics and Genomics/Association for Molecular Pathology (ACMG/AMP) framework.<sup>21,22</sup> The <i>CFTR</i> phenotype profile comprised six disease-specific Human Phenotype Ontology (HPO) terms plus inheritance, validated against HPO release 2026-09-01 through EBI OLS4 on 7 October 2026.<sup>23</sup></p>
+
+<h3>2.3. Model confidence and AlphaMissense</h3>
+<p>AlphaFold DB model AF-P13569-F1 (version 6, created 1 August 2025; 1,480 residues; monomeric; no ligand, membrane or phosphorylation) was accessed on 7 October 2026.<sup>16,24</sup> pLDDT was binned into the conventional bands (&gt;90 very high, 70–90 confident, 50–70 low, ≤50 very low). Domains were taken from the AlphaFold DB annotation: Domain 1, 42–378, 855–888 and 909–1169; Domain 2, 393–408 and 439–668; Domain 3, 1211–1443. Mean PAE (ceiling 31.75 Å) was computed within and between domains, excluding the diagonal within domains. AlphaMissense scores and classes (&lt;0.34 likely benign, 0.34–0.564 ambiguous, &gt;0.564 likely pathogenic) were accessed on 7 October 2026; the residue-mean score over all substitutions was correlated with pLDDT by Spearman rank correlation. AlphaMissense scores only missense variants, is a calibrated classifier not a patient-level risk, and cannot know folding, trafficking or gating; it contributes at most supporting computational evidence (PP3).<sup>17,25</sup></p>
+
+<h3>2.4. Predicted CFTR–NHERF1 complex</h3>
+<p>CFTR (chain A, 1–1480) and NHERF1 (chain B, UniProt O14745, 358 residues) were submitted as two protein chains to AlphaFold Server (AlphaFold 3; job fold_2026_10_18_17_03, 18 October 2026; seed 639418327, five samples, template search enabled, no ligands, ions or membrane).<sup>18</sup> Best-ranked sample 0 was analysed. Inter-chain contact probabilities (contact_probs, probability that two residues are within 8 Å) were computed for all 1,480 × 358 pairs; threshold 0.5 was chosen after scanning 0.1–0.9. Interface PAE was averaged over selected pairs in both directions. Cα–Cα distances were measured in all five samples (contact ≤8 Å) and compared with contact_probs. This is a predicted complex, not an experimental structure; PDZ-mediated CFTR–NHERF1 binding is the literature reference.<sup>6,26</sup></p>
+
+<h3>2.5. Packed-block map and phenotype layer</h3>
+<p>Residues were coupled at threshold T if max(PAE(i,j), PAE(j,i)) ≤ T. Contiguous pieces were obtained by dynamic programming maximizing the summed coupling score (minimum piece 8 residues, minimum block 30 residues, opening penalty); a piece with ≥50% coupled internal pairs was a packed block, otherwise a hinge, and adjacent hinges were merged. Thresholds 3, 5, 8 and 10 Å were compared; T = 5 Å was the main partition, following the PVP-map concept of Zhozhikov et al. but independently coded.<sup>19</sup> Six ClinVar missense variants (G85E, R117H, R347P, G551D, D1152H, N1303K) were placed on blocks using HGVS against NM_000492.4; in-frame, nonsense and deep-intronic variants were excluded.<sup>27</sup> A variant was coupled to a block if ≥50% of pairs between the variant residue and the block were coupled. Phenotype annotations for exocrine pancreatic insufficiency (HP:0001738), meconium ileus (HP:0004401), absent vas deferens (HP:0012873) and elevated sweat chloride (HP:0012236) came from published genotype summaries and ClinVar, each with its genotype context.<sup>28,29,27</sup> No statistical test was applied; the map is descriptive.</p>
+
+<h3>2.6. Software</h3>
+<p>Scripts were run in the course environment with Python 3.11, NumPy, pandas and Matplotlib; package versions were not logged. Scripts, tables and result files are in the public repository (Declarations).</p>
+
+<h2>3. Results</h2>
+<h3>3.1. The transcript-level NMD boundary changes loss-of-function interpretation</h3>
+<p>The canonical <i>CFTR</i> transcript ENST00000003084.11 (NM_000492.4) has 27 exons and a 4,443-nt CDS encoding 1,480 residues, matching UniProt P13569; the 5′ and 3′ UTRs are 70 and 1,557 nt. The last exon–exon junction is c.4242 and the NMD boundary is c.4192, 50 nt upstream. Thus 94.4% of the CDS is NMD-competent and only 251 nt (5.6%; c.4193–c.4443) escape. The example nonsense variant c.1624G&gt;T (p.Gly542Ter) lies 2,568 nt upstream of the boundary and removes 63.4% of the protein; it is NMD-competent, gives a null allele and PVS1 Very Strong under a loss-of-function mechanism (Figure 1). The curated phenotype profile contained bronchiectasis (HP:0002110), exocrine pancreatic insufficiency (HP:0001738), meconium ileus (HP:0004401), male infertility (HP:0003251), recurrent sinopulmonary infections (HP:0005425), chronic sinusitis (HP:0011109) and autosomal recessive inheritance (HP:0000007), consistent with a recessive null mechanism.</p>
+<p>The 251-nt escape zone encodes the last ~84 residues, overlapping the loosest packed block SD17 (1371–1429) and tail hinge H5 (1430–1480). A truncation there removes only 52–110 residues (3.5–7.4%) and may escape NMD; neither PVS1 Very Strong nor Strong is supported, so PVS1 should be Moderate, with the map as supporting context only. A truncation before ~residue 1333 (SD15 or early SD16) removes &gt;10% of the protein and much of NBD2, supporting PVS1 Strong. NMD decides whether a truncated protein can exist; the block map only estimates how much structure it would lose.</p>
+
+<h3>3.2. Global and local confidence of the monomeric CFTR model, and G551D</h3>
+<p>AF-P13569-F1 v6 has mean pLDDT 75.6 but median 86.0: 31.2% of residues are &gt;90, 42.3% 70–90, 9.4% 50–70 and 17.1% ≤50. The mean hides two regimes: the three annotated domains average 82.0–87.6 (Domain 1, 632 residues, 87.6; Domain 2, 246 residues, 82.0; Domain 3, 233 residues, 83.1), whereas the 369 residues outside domains average 46.1 (median 34.6), and about 250 of the ~253 residues below pLDDT 50 lie outside domains (Table 2, Figure 2). Low confidence marks the R region (638–844), linkers near 889–908 and 1170–1210, and the C-terminal tail.</p>
+<p>Gly551 lies in Domain 2 (393–408 plus 439–668) with pLDDT 81.8 (confident); residues 546–556 rise from 74 to 93 and exceed 90 from residue 555 (Figure 2). This licenses backbone and local-fold statements, not side-chain contacts or ATP-site geometry; the G551D label does not alter the wild-type model. Within-domain mean PAE is 6.3 Å (Domain 1), 6.1 Å (Domain 2) and 5.7 Å (Domain 3), 18–20% of the 31.75 Å ceiling. Between Domain 2 (NBD1) and Domain 3 (NBD2) the mean PAE is 13.1 Å when aligned on Domain 2 and 12.9 Å in reverse (mean 13.0 Å, 41% of the ceiling); all domain pairs fall between 11.5 and 14.4 Å (Table 2, Figure 3). The relative NBD1–NBD2 placement is therefore only coarse: 13 Å far exceeds a contact distance, so inter-domain contacts between G551 and NBD2 cannot be read. This is limited, not absent, information, but it cannot support residue-level interfacial claims. The model is one static conformation without ATP, Mg2+ or membrane, whereas the NBDs rearrange during gating.<sup>5,7,14</sup></p>
+<p>AlphaMissense gives G551D 0.9897 (likely pathogenic); the mean over all substitutions at position 551 is 0.977, showing strong positional constraint rather than aspartate-specific chemistry. Across CFTR, residue-mean AlphaMissense correlates only moderately with pLDDT (Spearman ρ = 0.478), so low scores in low-confidence regions partly reflect the method. The score is at most PP3 supporting evidence, not proof of pathogenicity.<sup>22,25,17</sup></p>
+
+<h3>3.3. Packed blocks refine the domain annotation and place six missense variants</h3>
+<p>The partition depends on T: 3 Å gave 18 packed blocks covering 58% of residues, 5 Å gave 17 blocks (74%), and 8 or 10 Å gave 7 blocks (79% or 80%). Of the 5 Å boundaries, 74% matched 3 Å boundaries within ±15 residues, but only 29% matched 8–10 Å boundaries, where an 8 Å error equals the contact distance. T = 5 Å was therefore the main partition. The 17 blocks (SD1–SD17) are separated by five hinges: H1 (375–437), H2, the R region (638–844; mean PAE 24.3 Å, 4% coupled, pLDDT 36.5), H3 (887–913), H4 (1173–1203) and H5, the tail (1430–1480). SD17 (1371–1429) is the loosest block (mean PAE 5.1 Å, 60% coupled).</p>
+<p>The map refines the AlphaFold DB annotation: Domain 1 is tiled by 11 blocks (~98% coverage), Domain 2 by three (~81%) and Domain 3 by three (~94%); 393–408 lies in H1, 638–668 in the R hinge and 1430–1443 in H5. An annotation reflects sequence similarity; a block reflects geometric coupling. MSD1 and MSD2 are separate contiguous blocks yet coupled across the membrane-spanning regions, so “in Domain 1” is only the start of a structural sentence.</p>
+<p>All six missense variants fell in packed blocks (Table 1, Figure 4). G85E, R347P and D1152H lie in Domain 1 but in three different blocks (SD2, SD6, SD14). R347P and D1152H, ~800 residues apart, couple to the same eight blocks across MSD1 and MSD2; G551D couples only to SD8 (97%), and R117H has the weakest coupling (SD2, 59%; SD13, 53%). At 3 Å, G85E and R117H separate from shared SD2, though all variants stay in the same region. F508del, nonsense variants and 3849+10kbC&gt;T were excluded (Methods).</p>
+<p>Phenotype showed no positional signal. Exocrine pancreatic insufficiency was present with G85E (SD2), R347P (SD6), G551D (SD8; G551D/F508del compound heterozygotes, n = 79) and N1303K (SD16), spanning MSD1, NBD1 and NBD2. Only D1152H (SD14) differed: pancreatic insufficiency was absent in 0 of 15 homozygotes and reduced in D1152H/F508del (n = 358); D1152H is a residual-function allele rescuable by ivacaftor.<sup>29</sup> For G551D, meconium ileus was reduced and absent vas deferens was not reported (not examined, not absent; Figure 5).<sup>28</sup> Coupling did not track severity: severe G551D couples to one block, mild D1152H to eight. With six variants this is an observation. For truncations in SD17/H5, PVS1 should be Moderate; before ~residue 1333, Strong; functional and Clinical and Functional TRanslation of CFTR (CFTR2) data should be consulted before clinical use.<sup>21,4</sup></p>
+
+<h3>3.4. The predicted CFTR–NHERF1 complex: a named contact without reliable geometry</h3>
+<p>The CFTR tail motif DTRL (1477–1480) binds NHERF1 PDZ domains and supports apical localization and channel regulation.<sup>6,26</sup> The AlphaFold 3 prediction of full-length CFTR and NHERF1 (1,480 + 358 residues) gave low interface confidence: pTM 0.65, ipTM 0.35, ranking_score 0.51 in sample 0; chain pTM 0.73 (CFTR) and 0.33 (NHERF1). Minimum cross-chain PAE was 6.07 Å aligned on CFTR and 7.70 Å aligned on NHERF1 (within chains 0.76 Å). The ipTM of 0.35 is below the conventional 0.6 failure cut-off, but that cut-off is uncalibrated and ipTM is diluted by chain length.</p>
+<p>contact_probs was identical in all five samples (maximum difference 0.000000), as expected from a distogram head evaluated before diffusion; coordinates differed. The maximum over the 1,480 × 358 block was only 0.72. At threshold 0.5 there were 25 pairs: CFTR 1474–1480 (seven residues, C-terminal tail) and NHERF1 23–32, 40, 76, 79–80 (14 residues, all in PDZ1 14–94; none in PDZ2 154–236). The strongest pairs were CFTR 1480–NHERF1 24 (p = 0.72), 1479–27 (0.67) and 1480–79 (0.66); Leu1480 dominates. Mean interface PAE over the 25 pairs was 9.5 Å (aligned on CFTR) and 9.6 Å (reverse), ~30% of the ceiling. The model supports where the contact is (CFTR tail in the PDZ1 groove) but not its geometry (Figure 6). It prefers PDZ1 and cannot say whether PDZ2 also binds; the CFTR side is a conditionally ordered low-confidence tail, not a folded-domain interface.</p>
+<p>In the best sample 23 of 25 pairs above 0.5 were within 8 Å, while 93 pairs within 8 Å had contact_probs ≤0.1. CFTR 1480–NHERF1 79 (p = 0.66; 7.78–8.10 Å across samples) is a threshold effect. In contrast, CFTR 388–NHERF1 40 (p = 0.11) lay 4.89/6.46/6.76/6.50/6.34 Å apart in samples 0–4 (SD 0.66 Å), while another pair, 1073–344 (p = 0.12), ranged from 12.9 to 41.7 Å. The stable 388–40 pair is not sampling noise: residue 388 is in the low-confidence linker between Domains 1 and 2, and an untested hypothesis is that NHERF1, held at the tail, packs against this flexible stretch. contact_probs records the pre-diffusion belief; Cα distance records atom placement; agreement is self-consistency, not experimental validation.</p>
+
+<h2>4. Discussion</h2>
+<h3>4.1. What the confidence maps add</h3>
+<p>The four analyses define a clear boundary. The NMD boundary at c.4192 and 94.4% NMD-competent CDS make PVS1 explicit for truncating variants, while the 251-nt escape zone identifies the C-terminal region where the rule changes. The annotated domains are internally well modelled (pLDDT 82.0–87.6; within-domain PAE 5.7–6.3 Å), but their mutual placement (13.0 Å between NBD1 and NBD2) and hinges are not. The block map (17 blocks, five hinges) refines the annotation, splits one domain into several blocks and shows pancreatic insufficiency crossing four blocks without positional signal. The predicted NHERF1 interface can be named but not geometrically trusted (ipTM 0.35; interface PAE ~9.5 Å).</p>
+
+<h3>4.2. Engagement with the seminar corpus</h3>
+<p>Eight papers from the course seminar series frame these results: five presented by me and three by fellow authors. Each is summarised first.</p>
+<p>Veit et al. reviewed the six classes of CFTR variants and proposed an expanded classification in which variants combine cellular defects (synthesis, folding, gating, conductance, quantity, stability) and may need combination therapy.<sup>12</sup> Our block map agrees and extends it: three variants in the same annotated Domain 1 fall into three blocks, and one trait occurs in four blocks, so neither domain nor block position replaces the functional class.</p>
+<p>Levring et al. showed by single-molecule FRET, electrophysiology and cryo-EM that NBD dimerization is necessary but not sufficient for opening, and that G551D reaches only an intermediate FRET state (0.37) and rarely opens.<sup>14</sup> Our PAE of 13.0 Å between NBD1 and NBD2 and pLDDT 81.8 at G551 agree and are constrained by it: the model describes the local fold but not the NBD rearrangement, so high local pLDDT is not a mechanism.</p>
+<p>Ramsey et al. reported a randomized placebo-controlled trial of ivacaftor in 167 patients with a G551D allele: at 48 weeks forced expiratory volume in 1 second (FEV1) improved by ~10.6 percentage points, exacerbations fell by ~55%, weight gain increased by 2.7 kg and sweat chloride fell by ~48 mmol/L.<sup>13</sup> Our structural and AlphaMissense results support G551D pathogenicity but cannot predict drug response; functional class, not a structural coordinate, guides therapy.</p>
+<p>Fiedorczuk and Chen solved cryo-EM structures of F508del CFTR with Trikafta and showed that tezacaftor, elexacaftor and ivacaftor bind distinct sites, with elexacaftor at the NBD1–transmembrane domain interface requiring R1102.<sup>8</sup> This constrains our interpretation: our model lacks ligands and membrane, and F508del was excluded from the block map, so it cannot localize modulators or explain corrector rescue.</p>
+<p>Young et al. solved a 2.1 Å cryo-EM structure of CFTR with (R)-BPO-27, a pore blocker in the inner vestibule that contacts six helices including a K95 salt bridge, blocks at the selectivity filter without changing ATP hydrolysis and requires slight NBD separation.<sup>9</sup> This defines another limit: our PAE map says nothing about pore blockers or inhibitor-bound states, and even an experimental structure does not directly give a germline interpretation.</p>
+<p>Higgins et al., presented by a fellow author, described a newborn with lethal junctional epidermolysis bullosa from homozygous <i>ITGA6</i> c.2843_2844dupCG p.Ser949Argfs*15 unmasked by uniparental disomy of chromosome 2.<sup>30</sup> That presentation applied the same NMD-boundary calculation; our CFTR result agrees and extends it by mapping the escape zone onto the last block and tail, showing that the NMD boundary is a shared determinant across genes.</p>
+<p>Leng et al., presented by a fellow author, showed that FoxP3 folds into two dimerization states, that the R337Q variant causing immune dysregulation, polyendocrinopathy, enteropathy, X-linked (IPEX) syndrome forces a domain swap and that blocking the swap rescues the mutant.<sup>31</sup> This constrains our G551D interpretation: a variant at a confidently modelled residue can act by shifting a conformational equilibrium rather than by disrupting the local fold, so neither pLDDT nor AlphaMissense identifies the mechanism.</p>
+<p>Li et al., presented by a fellow author, reported the active IGF1R cryo-EM structure, in which one IGF1 bridges two protomers and drives a large rearrangement from the autoinhibited state.<sup>32</sup> This parallels our NBD1–NBD2 PAE: inter-domain placement can be essential for function, and experimental structures of distinct states, not one static predicted model, are needed to define it.</p>
+
+<h3>4.3. Limitations</h3>
+<p>The analysis covers one protein and one static predicted model (AF-P13569-F1 v6) without ATP, Mg2+, membrane or phosphorylation; PAE is model-estimated, and high PAE may reflect flexibility as well as error. The block partition depends on T and parameters (minimum piece 8, block 30, packing 0.5) and blocks are contiguous, so long-range coupling was read from the “coupled to” column. AlphaMissense scores only missense variants and cannot know functional effects; its moderate correlation with pLDDT (ρ = 0.478) cautions against treating low scores in disordered regions as benign. Six common ClinVar missense variants over-represent severe alleles; phenotype rows are group-level from different sources, several “not reported” rather than absent; no statistical test was appropriate. The CFTR–NHERF1 complex is predicted, low-confidence and internally discordant, and the 388–40 proximity remains a hypothesis. NMD reasoning does not replace RNA or functional assays, and none of these observations is clinical evidence.</p>
+
+<h3>4.4. Implications</h3>
+<p>For truncating variants, compute the NMD boundary before choosing PVS1 strength and report the C-terminal escape zone with the percentage of protein lost. High pLDDT supports local statements only; quote PAE whenever relative domain or chain position matters, and identify the model as predicted. The block map is a hypothesis generator to be tested against functional data and experimental structures.</p>
+
+<h2>5. Conclusion</h2>
+<p>Confidence maps of the predicted CFTR structure were informative but bounded. The NMD boundary at c.4192 leaves 94.4% of the CDS NMD-competent, making most truncating variants null alleles, while the last 251 nt form an escape zone where PVS1 strength falls. The AlphaFold model resolves individual domains and the local environment of G551D, but PAE shows that the NBD1–NBD2 arrangement is only coarsely known, and the predicted NHERF1 complex supports the tail–PDZ1 contact location but not its geometry. A PAE-derived block map refines the domain annotation and localizes six missense variants to distinct blocks, yet phenotype does not follow block position. Predicted structures sharpen variant interpretation only when confidence, transcript context and the limits of a static model are stated together; they do not replace experimental structures, functional assays or clinical genotype–phenotype data.</p>
+
+<h2>Tables</h2>
+
+<div class="tablewrap">
+<div class="tcap"><b>Table 1.</b> Placement of six ClinVar missense variants on the AF-P13569-F1 version 6 packed blocks (T = 5 &#197;).</div>
+<table>
+<thead><tr><th>Variant</th><th>HGVS (NM_000492.4)</th><th>ClinVar</th><th>pLDDT</th><th>Block (residues)</th><th>AlphaFold DB domain</th><th>Coupled blocks (&#8805;50% of block at PAE &#8804;5 &#197;)</th></tr></thead>
+<tbody>
+<tr><td>G85E</td><td>c.254G&gt;A (p.Gly85Glu)</td><td>VCV000007143</td><td>94.4</td><td>SD2 (85&#8211;148)</td><td>Domain 1</td><td>SD1, SD2, SD4, SD6; SD12, SD14</td></tr>
+<tr><td>R117H</td><td>c.350G&gt;A (p.Arg117His)</td><td>VCV000007109</td><td>79.9</td><td>SD2 (85&#8211;148)</td><td>Domain 1</td><td>SD2 (59%), SD13 (53%)</td></tr>
+<tr><td>R347P</td><td>c.1040G&gt;C (p.Arg347Pro)</td><td>VCV000007110</td><td>92.4</td><td>SD6 (310&#8211;374)</td><td>Domain 1</td><td>SD2, SD4, SD5, SD6; SD10, SD11, SD12, SD14</td></tr>
+<tr><td>G551D</td><td>c.1652G&gt;A (p.Gly551Asp)</td><td>VCV000007142</td><td>81.8</td><td>SD8 (487&#8211;604)</td><td>Domain 2</td><td>SD8 (97%)</td></tr>
+<tr><td>D1152H</td><td>c.3454G&gt;C (p.Asp1152His)</td><td>VCV000035867</td><td>86.4</td><td>SD14 (1141&#8211;1172)</td><td>Domain 1</td><td>SD2, SD4, SD5, SD6; SD10, SD11, SD12, SD14</td></tr>
+<tr><td>N1303K</td><td>c.3909C&gt;G (p.Asn1303Lys)</td><td>VCV000007136</td><td>92.5</td><td>SD16 (1287&#8211;1370)</td><td>Domain 3</td><td>SD5 (80%), SD16 (99%)</td></tr>
+</tbody>
+</table>
+<div class="tnote">SD, subdomain (packed block); pLDDT, predicted local distance difference test; PAE, predicted aligned error. ClinVar accessions were taken on 25 October 2026; HGVS follows NM_000492.4. Blocks spanning MSD1 and MSD2 are separated by a semicolon. F508del, nonsense variants and 3849+10kbC&gt;T were excluded (see Results).</div>
+</div>
+
+<div class="tablewrap">
+<div class="tcap"><b>Table 2.</b> Domain-resolved confidence of the monomeric CFTR model AF-P13569-F1 (version 6).</div>
+<table>
+<thead><tr><th>Region (residues)</th><th>Residues</th><th>Mean pLDDT</th><th>Median pLDDT</th><th>pLDDT &gt;90</th><th>pLDDT &lt;50</th><th>Mean within-region PAE (&#197;)</th></tr></thead>
+<tbody>
+<tr><td>Domain 1 (42&#8211;378, 855&#8211;888, 909&#8211;1169)</td><td>632</td><td>87.6</td><td>89.8</td><td>47.9%</td><td>0.0%</td><td>6.3</td></tr>
+<tr><td>Domain 2 (393&#8211;408, 439&#8211;668)</td><td>246</td><td>82.0</td><td>85.6</td><td>27.2%</td><td>1.2%</td><td>6.1</td></tr>
+<tr><td>Domain 3 (1211&#8211;1443)</td><td>233</td><td>83.1</td><td>86.4</td><td>24.9%</td><td>0.0%</td><td>5.7</td></tr>
+<tr><td>Outside annotated domains</td><td>369</td><td>46.1</td><td>34.6</td><td>9.2%</td><td>67.8%</td><td>&#8212;</td></tr>
+<tr><td>Whole chain</td><td>1480</td><td>75.6</td><td>86.0</td><td>31.2%</td><td>17.1%</td><td>&#8212;</td></tr>
+</tbody>
+</table>
+<div class="tnote">Within-region means exclude the diagonal; PAE ceiling 31.75 &#197;. Mean inter-domain PAE (row, aligned on; column, scored): D1&#8594;D2 12.0; D1&#8594;D3 11.5; D2&#8594;D1 14.4; D2&#8594;D3 13.1; D3&#8594;D1 13.8; D3&#8594;D2 12.9 &#197;. Predicted model, not experimental.</div>
+</div>
+
+<h2>Declarations</h2>
+<div class="decl">
+<p><b>Data availability statement.</b> The analysis scripts (hw3_variant.py, hw4_cftr.py and hw4_cftr_2.py, hw5_complex.py, hw6_pvp.py), derived tables, result files and figure source data are deposited in the public GitHub repository at https://github.com/MariiaKaar/CFTR-structural-bioinformatics (also reachable from https://github.com/MariiaKaar). The AlphaFold DB model AF-P13569-F1 (version 6) is available from https://alphafold.ebi.ac.uk/entry/P13569; the AlphaFold Server job identifier is fold_2026_10_18_17_03 and ClinVar accessions are listed in Table 1.</p>
+<p><b>AI use declaration.</b> OpenCode (DeepSeek V4.1 Flash) was used for language editing, manuscript layout, figure placement, reference-list formatting and checks of numerical consistency against the author’s homework output files. All analyses, data, results and scientific interpretation originate from the author’s coursework and were checked and approved by the author; no citation was generated by the tool without verification.</p>
+<p><b>Conflict of interest.</b> The author declares no conflict of interest.</p>
+<p><b>Acknowledgements.</b> The author thanks the instructors and participants of the Structural Bioinformatics in the Aspect of Medical Genetics seminar series at ITMO University for discussion, and the fellow students whose seminar presentations were used as sources in the Discussion.</p>
+</div>
+
+<h2 class="pagebreak">Figures</h2>
+
+<figure>
+  <img src="figures/fig1_panels_CFTR.png" alt="Figure 1">
+  <figcaption><b>Figure 1. CFTR transcript architecture and the NMD boundary.</b> Upper panel: exons of canonical transcript ENST00000003084.11 (NM_000492.4); orange, coding sequence; blue, untranslated regions; green, NMD-escape zone (c.4193–c.4443, 251 nt). Red line, NMD boundary c.4192, 50 nt before the last junction c.4242. Arrow, c.1624G&gt;T (p.Gly542Ter), 2,568 nt upstream, NMD-competent. Lower panel: pLDDT of predicted model AF-P13569-F1 version 6 (1,480 residues); dashed line, pLDDT 70; red line, residue 542; mean 75.6.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/fig2_plddt_profile.png" alt="Figure 2">
+  <figcaption><b>Figure 2. Confidence landscape of the monomeric CFTR model at G551D.</b> pLDDT per residue of predicted model AF-P13569-F1 version 6. Shaded bands: very high (&gt;90), confident (70–90), low (50–70), very low (≤50). Dotted line, whole-chain mean (75.6); red dashed line, Gly551 (pLDDT 81.8). Bottom bars: AlphaFold DB domains — Domain 1 (blue; 42–378, 855–888, 909–1169), Domain 2 (orange; 393–408, 439–668), Domain 3 (green; 1211–1443).</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/fig3_pae_matrix.png" alt="Figure 3">
+  <figcaption><b>Figure 3. Predicted aligned error matrix of CFTR (AF-P13569-F1 version 6).</b> PAE(i, j) is the expected position error of residue j when aligned on residue i (colour scale 0–31.75 Å). Black lines delimit AlphaFold DB domains: Domain 1 (42–378, 855–888, 909–1169), Domain 2 (393–408, 439–668), Domain 3 (1211–1443). Dark green along the diagonal shows well-defined individual domains; lighter off-diagonal blocks, including Domain 2–Domain 3 (mean PAE 13.0 Å), show that relative domain placement is only coarsely predicted. No membrane or ligand is modelled.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/fig4_pvp_map_blocks.png" alt="Figure 4">
+  <figcaption><b>Figure 4. PAE-derived packed blocks and six germline missense variants of CFTR.</b> PAE matrix of predicted model AF-P13569-F1 version 6 (same orientation as Figure 3) with 17 packed blocks (SD1–SD17; black squares) at T = 5 Å; pale bands are hinge regions. Horizontal black lines mark the six ClinVar missense variants in Table 1 (G85E, R117H, R347P, G551D, D1152H, N1303K). Predicted static model, not experimental.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/fig5_pvp_map_traits.png" alt="Figure 5">
+  <figcaption><b>Figure 5. Phenotype layer of the CFTR protein–variant–phenotype map.</b> PAE map and blocks (T = 5 Å) for exocrine pancreatic insufficiency (HP:0001738), absent vas deferens (HP:0012873), elevated sweat chloride (HP:0012236) and meconium ileus (HP:0004401). Lines mark variants by reported status: red, present; blue, absent; orange, reduced; yellow, variable; grey, not reported. Colours annotate group-level reports, not patient-level measurements or validated predictions.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/fig6_contacts_zoom.png" alt="Figure 6">
+  <figcaption><b>Figure 6. Predicted CFTR–NHERF1 interface (AlphaFold Server job 2026-10-18_17_03; sample 0).</b> Enlarged inter-chain block: CFTR chain A (residues 1445–1480) versus NHERF1 chain B (residues 10–115), shown as contact_probs (left), PAE aligned on CFTR and scored on NHERF1 (middle), and PAE aligned on NHERF1 and scored on CFTR (right, transposed). contact_probs is the predicted probability of an ≤8 Å contact; PAE scale 0–31.75 Å. The interface is restricted to the CFTR C-terminal tail and NHERF1 PDZ1; low confidence (ipTM 0.35; interface PAE ~9.5 Å) allows residues to be named, not geometry. Predicted, not experimental.</figcaption>
+</figure>
+
+<h2>References</h2>
+<div class="refs">
+<ol>
+<li>Riordan JR, Rommens JM, Kerem B, et al. Identification of the cystic fibrosis gene: cloning and characterization of complementary DNA. <i>Science</i>. 1989;245(4922):1066-1073. doi:10.1126/science.2475911</li>
+<li>Kerem B, Rommens JM, Buchanan JA, et al. Identification of the cystic fibrosis gene: genetic analysis. <i>Science</i>. 1989;245(4922):1073-1080. doi:10.1126/science.2570460</li>
+<li>Bobadilla JL, Macek M Jr, Fine JP, Farrell PM. Cystic fibrosis: a worldwide analysis of CFTR mutations&#8212;correlation with incidence data and application to screening. <i>Hum Mutat</i>. 2002;19(6):575-606. doi:10.1002/humu.10041</li>
+<li>Sosnay PR, Siklosi KR, Van Goor F, et al. Defining the disease liability of variants in the cystic fibrosis transmembrane conductance regulator gene. <i>Nat Genet</i>. 2013;45(10):1160-1167. doi:10.1038/ng.2745</li>
+<li>Liu F, Zhang Z, Csan&#225;dy L, Gadsby DC, Chen J. Molecular structure of the human CFTR ion channel. <i>Cell</i>. 2017;169(1):85-95.e8. doi:10.1016/j.cell.2017.02.024</li>
+<li>Moyer BD, Denton J, Karlson KH, et al. A PDZ-interacting domain in CFTR is an apical membrane polarization signal. <i>J Clin Invest</i>. 1999;104(10):1353-1361. doi:10.1172/JCI7453</li>
+<li>Zhang Z, Liu F, Chen J. Molecular structure of the ATP-bound, phosphorylated human CFTR. <i>Proc Natl Acad Sci U S A</i>. 2018;115(50):12757-12762. doi:10.1073/pnas.1815287115</li>
+<li>Fiedorczuk K, Chen J. Molecular structures reveal synergistic rescue of &#916;508 CFTR by Trikafta modulators. <i>Science</i>. 2022;378(6617):284-290. doi:10.1126/science.ade2216</li>
+<li>Young PG, Fiedorczuk K, Chen J. Structure of CFTR bound to (R)-BPO-27 unveils a pore-blockage mechanism. <i>Nat Commun</i>. 2025;16(1):7059. doi:10.1038/s41467-025-62199-7</li>
+<li>Cheng SH, Gregory RJ, Marshall J, et al. Defective intracellular transport and processing of CFTR is the molecular basis of most cystic fibrosis. <i>Cell</i>. 1990;63(4):827-834. doi:10.1016/0092-8674(90)90148-8</li>
+<li>Okiyoneda T, Barri&#232;re H, Bagd&#225;ny M, et al. Peripheral protein quality control removes unfolded CFTR from the plasma membrane. <i>Science</i>. 2010;329(5993):805-810. doi:10.1126/science.1191542</li>
+<li>Veit G, Avramescu RG, Chiang AN, et al. From CFTR biology toward combinatorial pharmacotherapy: expanded classification of cystic fibrosis mutations. <i>Mol Biol Cell</i>. 2016;27(3):424-433. doi:10.1091/mbc.E14-04-0935</li>
+<li>Ramsey BW, Davies J, McElvaney NG, et al. A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. <i>N Engl J Med</i>. 2011;365(18):1663-1672. doi:10.1056/NEJMoa1105185</li>
+<li>Levring J, Terry DS, Kilic Z, et al. CFTR function, pathology and pharmacology at single-molecule resolution. <i>Nature</i>. 2023;616(7957):606-614. doi:10.1038/s41586-023-05854-7</li>
+<li>Jumper J, Evans R, Pritzel A, et al. Highly accurate protein structure prediction with AlphaFold. <i>Nature</i>. 2021;596(7873):583-589. doi:10.1038/s41586-021-03819-2</li>
+<li>Varadi M, Bertoni D, Magana P, et al. AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences. <i>Nucleic Acids Res</i>. 2024;52(D1):D368-D375. doi:10.1093/nar/gkad1011</li>
+<li>Cheng J, Novati G, Pan J, et al. Accurate proteome-wide missense variant effect prediction with AlphaMissense. <i>Science</i>. 2023;381(6664):eadg7492. doi:10.1126/science.adg7492</li>
+<li>Abramson J, Adler J, Dunger J, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. <i>Nature</i>. 2024;630(8016):493-500. doi:10.1038/s41586-024-07487-w</li>
+<li>Zhozhikov L, Vasilev F, Maksimova N. Protein-variant-phenotype study of NBAS using AlphaFold in the aspect of SOPH syndrome. <i>Proteins</i>. 2025;93(4):871-884. doi:10.1002/prot.26764</li>
+<li>Harrison PW, Amode MR, Austine-Orimoloye O, et al. Ensembl 2024. <i>Nucleic Acids Res</i>. 2024;52(D1):D891-D899. doi:10.1093/nar/gkad1049</li>
+<li>Abou Tayoun AN, Pesaran T, DiStefano MT, et al. Recommendations for interpreting the loss of function PVS1 ACMG/AMP variant criterion. <i>Hum Mutat</i>. 2018;39(11):1517-1524. doi:10.1002/humu.23626</li>
+<li>Richards S, Aziz N, Bale S, et al. Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology. <i>Genet Med</i>. 2015;17(5):405-424. doi:10.1038/gim.2015.30</li>
+<li>Gargano MA, Matentzoglu N, Coleman B, et al. The Human Phenotype Ontology in 2024: phenotypes around the world. <i>Nucleic Acids Res</i>. 2024;52(D1):D1333-D1346. doi:10.1093/nar/gkad1005</li>
+<li>UniProt Consortium. UniProt: the universal protein knowledgebase in 2023. <i>Nucleic Acids Res</i>. 2023;51(D1):D523-D531. doi:10.1093/nar/gkac1052</li>
+<li>Pejaver V, Byrne AB, Feng BJ, et al. Calibration of computational tools for missense variant pathogenicity classification and ClinGen recommendations for PP3/BP4 criteria. <i>Am J Hum Genet</i>. 2022;109(12):2163-2177. doi:10.1016/j.ajhg.2022.10.013</li>
+<li>Raghuram V, Mak DO, Foskett JK. Regulation of cystic fibrosis transmembrane conductance regulator single-channel gating by bivalent PDZ-domain-mediated interaction. <i>Proc Natl Acad Sci U S A</i>. 2001;98(3):1300-1305. doi:10.1073/pnas.98.3.1300</li>
+<li>Landrum MJ, Lee JM, Benson M, et al. ClinVar: improving access to variant interpretations and supporting evidence. <i>Nucleic Acids Res</i>. 2018;46(D1):D1062-D1067. doi:10.1093/nar/gkx1153</li>
+<li>Hamosh A, King TM, Rosenstein BJ, et al. Cystic fibrosis patients bearing both the common missense mutation Gly----Asp at codon 551 and the delta F508 mutation are clinically indistinguishable from delta F508 homozygotes, except for decreased risk of meconium ileus. <i>Am J Hum Genet</i>. 1992;51(2):245-250. PMID: 1379413</li>
+<li>Laselva O, Moraes TJ, He G, et al. The CFTR mutation c.3453G>C (D1152H) confers an anion selectivity defect in primary airway tissue that can be rescued by ivacaftor. <i>J Pers Med</i>. 2020;10(2):40. doi:10.3390/jpm10020040</li>
+<li>Higgins R, Jensen AN, Wachstein J, et al. Uniparental disomy of chromosome 2 unmasks new ITGA6 recessive mutation and results in a lethal junctional epidermolysis bullosa in a newborn. <i>Acta Derm Venereol</i>. 2020;100(1):adv00041. doi:10.2340/00015555-3313</li>
+<li>Leng F, Zhang W, Ramirez RN, et al. The transcription factor FoxP3 can fold into two dimerization states with divergent implications for regulatory T cell function and immune homeostasis. <i>Immunity</i>. 2022;55(8):1354-1369.e8. doi:10.1016/j.immuni.2022.07.002</li>
+<li>Li J, Choi E, Yu H, Bai XC. Structural basis of the activation of type 1 insulin-like growth factor receptor. <i>Nat Commun</i>. 2019;10(1):4567. doi:10.1038/s41467-019-12564-0</li>
+</ol>
+</div>
+
+</body>
+</html>

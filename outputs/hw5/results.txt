@@ -1,0 +1,119 @@
+========================================================================
+PART 1. Global and per-chain confidence
+========================================================================
+ sample  ptm  iptm  ranking_score  has_clash  fraction_disordered
+      0 0.65  0.35           0.51        0.0                 0.21
+      1 0.65  0.33           0.50        0.0                 0.20
+      2 0.65  0.33           0.49        0.0                 0.20
+      3 0.65  0.32           0.49        0.0                 0.20
+      4 0.65  0.32           0.49        0.0                 0.20
+
+Best sample by ranking_score: 0
+  ptm = 0.650 | iptm = 0.350 | ranking_score = 0.510
+  chains in token_chain_ids: ['A', 'B']; summary keys: ['chain_ids', 'chain_iptm', 'chain_pair_iptm', 'chain_pair_pae_min', 'chain_ptm', 'fraction_disordered', 'has_clash', 'iptm', 'ptm', 'ranking_score']
+
+  per chain:
+   chain_ptm  chain_iptm
+A       0.73        0.35
+B       0.33        0.35
+
+  chain_pair_iptm:
+      A     B
+A  0.73  0.35
+B  0.35  0.33
+
+  chain_pair_pae_min (row = aligned on, column = scored):
+      A     B
+A  0.76  6.07
+B  7.70  0.76
+
+  asymmetry |M - M^T| of chain_pair_pae_min:
+      A     B
+A  0.00  1.63
+B  1.63  0.00
+
+========================================================================
+PART 2. Inter-chain contact_probs
+========================================================================
+  tokens: chain A = 1480, chain B = 358; block shape (1480, 358)
+  max difference of contact_probs between the samples: 0.000000
+
+  cut-off     pairs   residues in A   residues in B
+  0.1          109              18              48
+  0.2           70              12              33
+  0.3           42              11              21
+  0.5           25               7              14
+  0.7            1               1               1
+  0.9            0               0               0
+
+  CHOSEN CUT-OFF: contact_probs > 0.5
+  chain A residues (7): 1474-1480
+  chain B residues (14): 23-32, 40, 76, 79-80
+  mean PAE over these pairs: aligned on A, scored B = 9.5 A; aligned on B, scored A = 9.6 A
+
+  top 10 pairs by contact_probs:
+ res_A  res_B  contact_probs
+  1480     24           0.72
+  1479     27           0.67
+  1480     79           0.66
+  1480     26           0.63
+  1478     27           0.63
+  1478     76           0.62
+  1480     23           0.62
+  1478     28           0.62
+  1480     25           0.62
+  1475     31           0.61
+
+========================================================================
+PART 3. Interface regions
+========================================================================
+  chain A: residues 1474-1480
+    overlapping annotated regions: none defined/found
+    residues outside all annotations: 1474-1480
+  chain B: residues 23-32, 40, 76, 79-80
+    overlapping annotated regions: PDZ1
+    residues outside all annotations: none
+
+  Draft sentence (edit it, then check every number):
+  The interface between chain A and chain B is formed by residues 1474-1480 of chain A (region: to be annotated) and residues 23-32, 40, 76, 79-80 of chain B (region: PDZ1); contacts were defined as contact_probs > 0.5 in sample 0 (ranking_score 0.510).
+
+========================================================================
+PART 4. Ruler against probability
+========================================================================
+  distances measured between representative atoms (CA / C1' / ligand atom), contact = <= 8.0 A
+  pairs above the cut-off (0.5): 25; of these, close in the best sample: 23
+  pairs close in the best sample with contact_probs <= 0.1: 93
+
+  A: probability says contact, ruler says far (best sample)
+ res_A  res_B  contact_probs  d_s0  d_s1  d_s2  d_s3  d_s4  frac_close  std_d
+  1480     79           0.66  8.10  7.94  7.96  7.88  7.78         0.8   0.10
+  1477     40           0.52  8.02  8.08  7.93  7.97  7.96         0.6   0.05
+
+  B: probability says no contact, ruler says close (best sample)
+ res_A  res_B  contact_probs  d_s0  d_s1  d_s2  d_s3  d_s4  frac_close  std_d
+   388     40           0.11  4.89  6.46  6.76  6.50  6.34         1.0   0.66
+   388     41           0.06  5.71  7.48  8.03  7.64  7.52         0.8   0.81
+   387     39           0.14  7.56  7.72  7.87  8.47  7.87         0.8   0.31
+   387     41           0.06  7.34  7.65  8.02  8.15  7.82         0.6   0.29
+   388     39           0.00  7.66  8.79  9.00  9.10  8.74         0.2   0.52
+   389     40           0.04  7.20  8.69  9.17  8.86  8.39         0.2   0.68
+   389     41           0.10  6.55  8.68  9.69  8.98  8.45         0.2   1.05
+   389     55           0.10  7.96  8.17  8.73  8.87  8.12         0.2   0.36
+   509    348           0.03  7.30 11.25 22.15 48.85 34.70         0.2  15.32
+   510    348           0.03  6.31 12.85 22.52 51.61 37.09         0.2  16.44
+
+  C: ruler flips between samples while contact_probs is fixed
+ res_A  res_B  contact_probs  d_s0  d_s1  d_s2  d_s3  d_s4  frac_close  std_d
+  1073    344           0.12 12.90  6.76 15.22 41.69 25.45         0.2  12.23
+  1073    343           0.14 13.03  4.99 11.88 39.65 21.88         0.2  11.96
+  1072    341           0.12 15.53  6.70 10.14 40.07 16.42         0.2  11.71
+  1076    343           0.18 12.61  6.78  9.98 38.40 21.62         0.2  11.39
+  1072    343           0.11  9.94  6.17 11.88 37.37 18.53         0.2  11.05
+   390     41           0.32  7.04  7.65  9.03  7.53  6.91         0.8   0.75
+  1473     32           0.44  8.57  7.89  8.07  7.20  6.86         0.6   0.61
+   387     29           0.28  7.38  8.29  8.32  8.34  8.09         0.2   0.36
+   387     39           0.14  7.56  7.72  7.87  8.47  7.87         0.8   0.31
+   387     38           0.31  7.88  8.09  8.10  8.60  8.08         0.2   0.24
+
+  Suggested pair to discuss (largest |contact_probs - fraction of samples with the ruler <= 8.0|):
+    residue 388 of chain A and residue 40 of chain B: contact_probs = 0.110; distances in samples 0: 4.9, 1: 6.5, 2: 6.8, 3: 6.5, 4: 6.3

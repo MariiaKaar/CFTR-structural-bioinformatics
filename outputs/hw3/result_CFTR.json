@@ -1,0 +1,287 @@
+{
+ "gene": "CFTR",
+ "geometry": {
+  "transcript": "ENST00000003084",
+  "n_exons": 27,
+  "cdna_len": 6070,
+  "cds_len": 4443,
+  "protein_len": 1480,
+  "utr5": 70,
+  "utr3": 1557,
+  "exon_lens": [
+   123,
+   111,
+   109,
+   216,
+   90,
+   164,
+   126,
+   247,
+   93,
+   183,
+   192,
+   95,
+   87,
+   724,
+   129,
+   38,
+   251,
+   80,
+   151,
+   228,
+   101,
+   249,
+   156,
+   90,
+   173,
+   106,
+   1758
+  ],
+  "exon_bounds_c": [
+   [
+    1,
+    -69,
+    53
+   ],
+   [
+    2,
+    54,
+    164
+   ],
+   [
+    3,
+    165,
+    273
+   ],
+   [
+    4,
+    274,
+    489
+   ],
+   [
+    5,
+    490,
+    579
+   ],
+   [
+    6,
+    580,
+    743
+   ],
+   [
+    7,
+    744,
+    869
+   ],
+   [
+    8,
+    870,
+    1116
+   ],
+   [
+    9,
+    1117,
+    1209
+   ],
+   [
+    10,
+    1210,
+    1392
+   ],
+   [
+    11,
+    1393,
+    1584
+   ],
+   [
+    12,
+    1585,
+    1679
+   ],
+   [
+    13,
+    1680,
+    1766
+   ],
+   [
+    14,
+    1767,
+    2490
+   ],
+   [
+    15,
+    2491,
+    2619
+   ],
+   [
+    16,
+    2620,
+    2657
+   ],
+   [
+    17,
+    2658,
+    2908
+   ],
+   [
+    18,
+    2909,
+    2988
+   ],
+   [
+    19,
+    2989,
+    3139
+   ],
+   [
+    20,
+    3140,
+    3367
+   ],
+   [
+    21,
+    3368,
+    3468
+   ],
+   [
+    22,
+    3469,
+    3717
+   ],
+   [
+    23,
+    3718,
+    3873
+   ],
+   [
+    24,
+    3874,
+    3963
+   ],
+   [
+    25,
+    3964,
+    4136
+   ],
+   [
+    26,
+    4137,
+    4242
+   ],
+   [
+    27,
+    4243,
+    6000
+   ]
+  ],
+  "last_exon_coding": 201,
+  "last_junction_c": 4242,
+  "nmd_boundary_c": 4192,
+  "pct_nmd_competent": 94.4
+ },
+ "variants": [
+  {
+   "variant": {
+    "hgvs_c": "c.1624G>T",
+    "hgvs_p": "p.(Gly542Ter)",
+    "record_form": "substitution",
+    "cds_position": 1624,
+    "codon": 542,
+    "residue": 542,
+    "variant_class": "nonsense",
+    "exon": 12
+   },
+   "nmd": {
+    "applies": true,
+    "verdict": "NMD-COMPETENT -- the transcript is degraded",
+    "reasoning": "The variant is at c.1624, which is 2568 nt upstream of the boundary c.4192 (itself 50 nt before the last junction at c.4242). Junction complexes remain downstream of the stop, so the transcript is degraded and this allele makes essentially no protein.",
+    "position_pct_of_cds": 36.6,
+    "protein_removed_pct": 63.4
+   }
+  }
+ ],
+ "hpo": [
+  {
+   "id": "HP:0002110",
+   "label": "Bronchiectasis",
+   "parents": [
+    [
+     "HP:0025426",
+     "Abnormal bronchus morphology"
+    ]
+   ],
+   "definition": "Persistent abnormal dilatation of the bronchi owing to localized and irreversible destruction and widening of the large airways."
+  },
+  {
+   "id": "HP:0001738",
+   "label": "Exocrine pancreatic insufficiency",
+   "parents": [
+    [
+     "HP:0012092",
+     "Abnormality of exocrine pancreas physiology"
+    ]
+   ],
+   "definition": "Impaired function of the exocrine pancreas associated with a reduced ability to digest foods because of lack of digestive enzymes."
+  },
+  {
+   "id": "HP:0004401",
+   "label": "Meconium ileus",
+   "parents": [
+    [
+     "HP:0010676",
+     "Mechanical ileus"
+    ]
+   ],
+   "definition": "Obstruction of the intestine is known as ileus."
+  },
+  {
+   "id": "HP:0003251",
+   "label": "Male infertility",
+   "parents": [
+    [
+     "HP:0000789",
+     "Infertility"
+    ],
+    [
+     "HP:0012041",
+     "Decreased fertility in males"
+    ]
+   ],
+   "definition": ""
+  },
+  {
+   "id": "HP:0005425",
+   "label": "Recurrent sinopulmonary infections",
+   "parents": [
+    [
+     "HP:0002205",
+     "Recurrent respiratory infections"
+    ]
+   ],
+   "definition": "An increased susceptibility to infections involving both the paranasal sinuses and the lungs, as manifested by a history of recurrent sinopulmonary infections."
+  },
+  {
+   "id": "HP:0011109",
+   "label": "Chronic sinusitis",
+   "parents": [
+    [
+     "HP:0000246",
+     "Sinusitis"
+    ]
+   ],
+   "definition": "A chronic form of sinusitis."
+  },
+  {
+   "id": "HP:0000007",
+   "label": "Autosomal recessive inheritance",
+   "parents": [
+    [
+     "HP:0034345",
+     "Mendelian inheritance"
+    ]
+   ],
+   "definition": "A mode of inheritance that is observed for traits related to a gene encoded on one of the autosomes (i.e., the human chromosomes 1-22) in which a trait manifests in individuals with two pathogenic alleles, either homozygotes (two copies of the same mutant allele) or compound heterozygotes (whereby each copy of a gene has a distinct mutant allele)."
+  }
+ ],
+ "accessed": "2026-10-07"
+}
